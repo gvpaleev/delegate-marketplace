@@ -9,14 +9,26 @@ delegate-marketplace/
 ├── .claude-plugin/
 │   └── marketplace.json          # каталог плагинов
 ├── plugins/
-│   └── delegate/
+│   ├── delegate/
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json       # манифест плагина
+│   │   ├── skills/
+│   │   │   └── delegate/
+│   │   │       └── SKILL.md      # скилл: как делить задачу и писать брифы
+│   │   └── commands/
+│   │       └── delegate.md       # /delegate:delegate <task>
+│   └── debugging/
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # манифест плагина
+│       ├── hooks/
+│       │   ├── hooks.json        # хук-логгер на все 35 событий
+│       │   ├── run.sh            # сборка и запуск Rust-логгера
+│       │   └── rust/             # исходник логгера (std, без зависимостей)
 │       ├── skills/
-│       │   └── delegate/
-│       │       └── SKILL.md      # скилл: как делить задачу и писать брифы
+│       │   └── debugging/
+│       │       └── SKILL.md      # скилл: систематическая отладка
 │       └── commands/
-│           └── delegate.md       # /delegate:delegate <task>
+│           └── debug.md          # /debugging:debug <bug>
 └── README.md
 ```
 
@@ -26,15 +38,21 @@ delegate-marketplace/
 claude plugin validate ./
 claude plugin marketplace add /home/genus/projects/delegate-marketplace
 claude plugin install delegate@delegate-marketplace
+claude plugin install debugging@delegate-marketplace
 ```
 
 В сессии после установки:
 
 ```
 /delegate:delegate <task>
+/debugging:debug <bug>
 ```
 
-или просто попросить Claude воспользоваться скиллом `delegate`.
+или просто попросить Claude воспользоваться скиллом `delegate` / `debugging`.
+
+Плагин `debugging` также регистрирует хук-логгер на все события Claude Code;
+он пишет в `/tmp/claude-debugging-hooks.log` (переопределяется через
+`DEBUGGING_HOOK_LOG`). Подробности — в `plugins/debugging/README.md`.
 
 ## Как добавить свой плагин
 

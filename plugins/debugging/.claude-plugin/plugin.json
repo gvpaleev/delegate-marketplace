@@ -1,0 +1,14 @@
+{
+  "name": "debugging",
+  "displayName": "Debugging",
+  "description": "Systematically diagnose a bug: reproduce, isolate, test hypotheses, verify the fix",
+  "version": "0.1.0",
+  "author": {
+    "name": "gvpaleev"
+  },
+  "keywords": [
+    "debugging",
+    "bugs",
+    "diagnostics"
+  ]
+}
