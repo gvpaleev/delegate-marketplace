@@ -7,11 +7,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "session-start"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/session-start",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -23,11 +20,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "setup"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/setup",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -38,11 +32,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "user-prompt-submit"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/user-prompt-submit",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -54,11 +45,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "user-prompt-expansion"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/user-prompt-expansion",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -70,11 +58,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "pre-skill-shell-command"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-skill-shell-command",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -86,11 +71,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "pre-tool-use"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-tool-use",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -102,11 +84,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "permission-request"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/permission-request",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -118,11 +97,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "permission-denied"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/permission-denied",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -134,11 +110,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "post-tool-use"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/post-tool-use",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -150,11 +123,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "post-tool-use-failure"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/post-tool-use-failure",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -165,11 +135,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "post-tool-batch"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/post-tool-batch",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -181,11 +148,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "notification"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/notification",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -196,11 +160,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "message-display"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/message-display",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -212,11 +173,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "subagent-start"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/subagent-start",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -228,11 +186,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "subagent-stop"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/subagent-stop",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -243,11 +198,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "task-created"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/task-created",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -258,11 +210,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "task-completed"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/task-completed",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -273,11 +222,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "stop"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/stop",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -289,11 +235,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "stop-failure"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/stop-failure",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -305,11 +248,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "interrupt"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/interrupt",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -320,11 +260,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "teammate-idle"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/teammate-idle",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -336,11 +273,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "instructions-loaded"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/instructions-loaded",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -352,11 +286,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "config-change"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/config-change",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -367,11 +298,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "cwd-changed"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/cwd-changed",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -383,11 +311,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "directory-added"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/directory-added",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -399,11 +324,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "file-changed"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/file-changed",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -414,11 +336,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "worktree-create"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/worktree-create",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -429,11 +348,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "worktree-remove"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/worktree-remove",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -445,11 +361,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "pre-compact"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-compact",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -461,11 +374,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "post-compact"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/post-compact",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -477,11 +387,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "pre-model-switch"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/pre-model-switch",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -493,11 +400,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "post-model-switch"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/post-model-switch",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -509,11 +413,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "elicitation"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/elicitation",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -525,11 +426,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "elicitation-result"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/elicitation-result",
+            "args": [],
             "timeout": 60
           }
         ]
@@ -541,11 +439,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash",
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/run.sh",
-              "session-end"
-            ],
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/session-end",
+            "args": [],
             "timeout": 60
           }
         ]

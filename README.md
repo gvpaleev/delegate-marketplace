@@ -23,7 +23,7 @@ delegate-marketplace/
 │       ├── hooks/
 │       │   ├── hooks.json        # хук-логгер на все 35 событий
 │       │   ├── run.sh            # сборка и запуск Rust-логгера
-│       │   └── rust/             # lib.rs + 35 отдельных бинарников (std)
+│       │   └── bin/              # 35 готовых бинарников (Linux x86-64)
 │       ├── skills/
 │       │   └── debugging/
 │       │       └── SKILL.md      # скилл: систематическая отладка
