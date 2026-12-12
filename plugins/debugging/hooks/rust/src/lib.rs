@@ -1,11 +1,13 @@
-//! Hook logger for the `debugging` plugin.
+//! Shared implementation for the per-event hook binaries.
 //!
-//! Reads the hook invocation JSON from stdin and appends a human-readable
-//! record of everything the hook does to a log file (default
+//! Each binary in `src/bin/` calls [`run`] with its event name, so every
+//! Claude Code hook event is handled by its own compiled executable. The
+//! binaries share this code: read the hook JSON from stdin and append a
+//! human-readable record of the invocation to a log file (default
 //! `/tmp/claude-debugging-hooks.log`, override with `DEBUGGING_HOOK_LOG`).
 //!
-//! The hook never writes to stdout and always exits with code 0, so it does
-//! not block, modify, or otherwise influence any Claude Code event.
+//! Hooks never write to stdout and always exit with code 0, so they do not
+//! block, modify, or otherwise influence any Claude Code event.
 
 use std::env;
 use std::fs::OpenOptions;
@@ -19,29 +21,52 @@ const DEFAULT_LOG_PATH: &str = "/tmp/claude-debugging-hooks.log";
 /// still recorded in the `action=stdin` line.
 const MAX_PAYLOAD_BYTES: usize = 256 * 1024;
 
-fn main() {
+/// Entry point shared by all per-event hook binaries.
+///
+/// `binary_event` is the event the binary was built for; it is compared with
+/// `hook_event_name` from stdin and a mismatch is recorded in the log.
+pub fn run(binary_event: &str) -> ! {
     let log_path = env::var("DEBUGGING_HOOK_LOG").unwrap_or_else(|_| DEFAULT_LOG_PATH.to_string());
     let argv: Vec<String> = env::args().skip(1).collect();
     let pid = process::id();
 
     let mut input = String::new();
     let read_result = io::stdin().read_to_string(&mut input);
-    let event = extract_event_name(&input).unwrap_or_else(|| "<unknown>".to_string());
+    let received_event = extract_event_name(&input);
 
     let mut record = String::new();
     log_line(
         &mut record,
-        &event,
+        binary_event,
         pid,
-        &format!("action=start argv={argv:?} log={log_path}"),
+        &format!(
+            "action=start binary_event={binary_event} received_event={} argv={argv:?} log={log_path}",
+            received_event.as_deref().unwrap_or("<missing>")
+        ),
     );
-
-    match &read_result {
-        Ok(bytes) => log_line(&mut record, &event, pid, &format!("action=stdin bytes={bytes}")),
-        Err(err) => log_line(&mut record, &event, pid, &format!("action=stdin_error error={err}")),
+    if received_event.as_deref() != Some(binary_event) {
+        log_line(
+            &mut record,
+            binary_event,
+            pid,
+            &format!(
+                "action=event_mismatch expected={binary_event} received={}",
+                received_event.as_deref().unwrap_or("<missing>")
+            ),
+        );
     }
 
-    log_line(&mut record, &event, pid, "action=payload");
+    match &read_result {
+        Ok(bytes) => log_line(&mut record, binary_event, pid, &format!("action=stdin bytes={bytes}")),
+        Err(err) => log_line(
+            &mut record,
+            binary_event,
+            pid,
+            &format!("action=stdin_error error={err}"),
+        ),
+    }
+
+    log_line(&mut record, binary_event, pid, "action=payload");
     if input.len() > MAX_PAYLOAD_BYTES {
         let mut end = MAX_PAYLOAD_BYTES;
         while !input.is_char_boundary(end) {
@@ -53,7 +78,7 @@ fn main() {
         }
         log_line(
             &mut record,
-            &event,
+            binary_event,
             pid,
             &format!(
                 "action=payload_truncated original_bytes={} kept_bytes={end}",
@@ -66,14 +91,14 @@ fn main() {
             record.push('\n');
         }
     }
-    log_line(&mut record, &event, pid, "action=payload_end");
+    log_line(&mut record, binary_event, pid, "action=payload_end");
     log_line(
         &mut record,
-        &event,
+        binary_event,
         pid,
         &format!("action=log_append path={log_path} mode=append"),
     );
-    log_line(&mut record, &event, pid, "action=exit code=0");
+    log_line(&mut record, binary_event, pid, "action=exit code=0");
 
     // One append per invocation keeps each record together. If the write
     // fails, report to stderr and keep exit code 0 so the hook never blocks.
@@ -128,9 +153,7 @@ fn iso8601_now() -> String {
     let hour = seconds_of_day / 3_600;
     let minute = (seconds_of_day % 3_600) / 60;
     let second = seconds_of_day % 60;
-    format!(
-        "{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}.{millis:03}Z"
-    )
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}.{millis:03}Z")
 }
 
 /// Howard Hinnant's `civil_from_days`: days since 1970-01-01 -> (year, month, day).

@@ -4,10 +4,13 @@
 
 ## Хуки
 
-`hooks/hooks.json` регистрирует один и тот же Rust-хук на **все 35 событий**
-Claude Code. Хук ничего не блокирует и не меняет: он читает JSON события из
-stdin, дописывает запись о вызове и о собственных действиях в лог и выходит
-с кодом 0, ничего не печатая в stdout.
+`hooks/hooks.json` регистрирует на **каждое из 35 событий** Claude Code
+отдельный скомпилированный Rust-бинарник (`hooks/run.sh <event>` →
+`target/release/<event>`). Вся логика — в общем `hooks/rust/src/lib.rs`, а
+`hooks/rust/src/bin/<event>.rs` — тонкие обёртки, вызывающие `run("<Event>")`.
+Хук ничего не блокирует и не меняет: он читает JSON события из stdin,
+дописывает запись о вызове и о собственных действиях в лог и выходит с кодом 0,
+ничего не печатая в stdout.
 
 Лог по умолчанию:
 
@@ -20,7 +23,7 @@ stdin, дописывает запись о вызове и о собствен�
 Формат записи:
 
 ```
-[2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=start argv=[] log=/tmp/claude-debugging-hooks.log
+[2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=start binary_event=PreToolUse received_event=PreToolUse argv=[] log=/tmp/claude-debugging-hooks.log
 [2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=stdin bytes=100
 [2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=payload
 {"session_id":"s1","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls"}}
@@ -29,17 +32,21 @@ stdin, дописывает запись о вызове и о собствен�
 [2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=exit code=0
 ```
 
-Имя события берётся из поля `hook_event_name` входного JSON.
+Имя события берётся из поля `hook_event_name` входного JSON. Бинарник
+сравнивает его с событием, под которое собран, и при расхождении пишет
+`action=event_mismatch` — это проверяет, что `hooks.json` направляет каждое
+событие в правильный бинарник.
 
 ## Сборка
 
-Исходник — `hooks/rust/` (чистый `std`, без внешних зависимостей). Собирать
-вручную не обязательно: `hooks/run.sh` при первом вызове (и при изменении
-исходника) собирает релизный бинарник в
-`${XDG_CACHE_HOME:-~/.cache}/claude-debugging-hook/` и запускает его.
+Исходник — `hooks/rust/` (чистый `std`, без внешних зависимостей): общий
+`src/lib.rs` и по одному `src/bin/<event>.rs` на каждое событие. Собирать
+вручную не обязательно: `hooks/run.sh <event>` при первом вызове (и при
+изменении исходника) собирает все релизные бинарники в
+`${XDG_CACHE_HOME:-~/.cache}/claude-debugging-hook/` и запускает нужный.
 
 ```bash
-cargo build --release --manifest-path hooks/rust/Cargo.toml
+cargo build --release --bins --manifest-path hooks/rust/Cargo.toml
 cargo test --manifest-path hooks/rust/Cargo.toml
 ```
 
