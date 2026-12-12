@@ -9,7 +9,7 @@
       "name": "debugging",
       "source": "./plugins/debugging",
       "description": "Systematically diagnose a bug: reproduce, isolate, test hypotheses, verify the fix",
-      "category": "development",
+      "category": "development"
     }
   ]
 }
