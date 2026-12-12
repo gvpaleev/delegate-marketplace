@@ -4,7 +4,6 @@
     "name": "gvpaleev"
   },
   "description": "Delegation and debugging plugins for Claude Code",
-  "version": "0.1.0",
   "plugins": [
     {
       "name": "delegate",
