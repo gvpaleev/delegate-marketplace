@@ -1,7 +1,7 @@
 {
   "name": "delegate-marketplace",
   "owner": {
-    "name": "genus"
+    "name": "gvpaleev"
   },
   "description": "Delegation-focused plugins for Claude Code",
   "version": "0.1.0",
