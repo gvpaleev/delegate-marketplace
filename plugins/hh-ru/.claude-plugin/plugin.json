@@ -1,0 +1,13 @@
+{
+  "name": "hh-ru",
+  "displayName": "hh.ru",
+  "description": "hh.ru plugin: logs every Claude Code hook event to a file in /tmp (hooks copied from the debugging plugin)",
+  "author": {
+    "name": "gvpaleev"
+  },
+  "keywords": [
+    "hh",
+    "hooks",
+    "logging"
+  ]
+}

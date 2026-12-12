@@ -17,18 +17,24 @@ delegate-marketplace/
 │   │   │       └── SKILL.md      # скилл: как делить задачу и писать брифы
 │   │   └── commands/
 │   │       └── delegate.md       # /delegate:delegate <task>
-│   └── debugging/
+│   ├── debugging/
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json       # манифест плагина
+│   │   ├── hooks/
+│   │   │   ├── hooks.json        # хук-логгер на все 35 событий
+│   │   │   └── bin/              # 35 готовых бинарников (Linux x86-64)
+│   │   ├── skills/
+│   │   │   └── debugging/
+│   │   │       └── SKILL.md      # скилл: систематическая отладка
+│   │   └── commands/
+│   │       └── debug.md          # /debugging:debug <bug>
+│   └── hh-ru/
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # манифест плагина
 │       ├── hooks/
-│       │   ├── hooks.json        # хук-логгер на все 35 событий
-│       │   ├── run.sh            # сборка и запуск Rust-логгера
+│       │   ├── hooks.json        # хуки, скопированные из debugging
 │       │   └── bin/              # 35 готовых бинарников (Linux x86-64)
-│       ├── skills/
-│       │   └── debugging/
-│       │       └── SKILL.md      # скилл: систематическая отладка
-│       └── commands/
-│           └── debug.md          # /debugging:debug <bug>
+│       └── README.md
 └── README.md
 ```
 
@@ -39,6 +45,7 @@ claude plugin validate ./
 claude plugin marketplace add /home/genus/projects/delegate-marketplace
 claude plugin install delegate@delegate-marketplace
 claude plugin install debugging@delegate-marketplace
+claude plugin install hh-ru@delegate-marketplace
 ```
 
 В сессии после установки:
@@ -53,6 +60,9 @@ claude plugin install debugging@delegate-marketplace
 Плагин `debugging` также регистрирует хук-логгер на все события Claude Code;
 он пишет в `/tmp/claude-debugging-hooks.log` (переопределяется через
 `DEBUGGING_HOOK_LOG`). Подробности — в `plugins/debugging/README.md`.
+
+Плагин `hh-ru` пока содержит только хуки, скопированные из `debugging`
+(`plugins/hh-ru/README.md`); он пишет в тот же лог.
 
 ## Как добавить свой плагин
 
