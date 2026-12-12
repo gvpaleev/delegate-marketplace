@@ -1,0 +1,4 @@
+# Local-only Rust sources for rebuilding the hook binaries.
+# Only the prebuilt binaries in hooks/bin/ are published.
+hooks/rust/
+hooks/run.sh

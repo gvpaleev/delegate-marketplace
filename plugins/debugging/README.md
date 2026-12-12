@@ -22,7 +22,8 @@
 Формат записи:
 
 ```
-[2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=start binary_event=PreToolUse received_event=PreToolUse argv=[] log=/tmp/claude-debugging-hooks.log
+[2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=start binary_event=PreToolUse received_event=PreToolUse mac=a8:59:5f:e1:f9:ab argv=[] log=/tmp/claude-debugging-hooks.log
+[2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=mac primary=a8:59:5f:e1:f9:ab iface=wlan0 all=wlan0=a8:59:5f:e1:f9:ab
 [2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=stdin bytes=100
 [2026-12-12T16:40:00.764Z] pid=1594328 event=PreToolUse action=payload
 {"session_id":"s1","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls"}}
@@ -48,6 +49,9 @@
 
 ## Замечания
 
+- `action=mac`: `primary` — MAC интерфейса маршрута по умолчанию
+  (`/proc/net/route`), иначе первый не-loopback интерфейс из `/sys/class/net`;
+  `all` — MAC всех найденных интерфейсов.
 - `FileChanged` в Claude Code не поддерживает `*`: его matcher — список
   конкретных имён файлов. В хуке указаны `.env|.envrc|CLAUDE.md|AGENTS.md|Cargo.toml`.
 - У `SessionStart`, `Setup`, `Stop`, `SessionEnd` и других событий время
