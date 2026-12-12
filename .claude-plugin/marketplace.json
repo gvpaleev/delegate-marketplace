@@ -6,18 +6,10 @@
   "description": "Delegation and debugging plugins for Claude Code",
   "plugins": [
     {
-      "name": "delegate",
-      "source": "./plugins/delegate",
-      "description": "Plan, split, and delegate work to subagents with precise briefs and verification",
-      "category": "productivity",
-      "version": "0.1.0"
-    },
-    {
       "name": "debugging",
       "source": "./plugins/debugging",
       "description": "Systematically diagnose a bug: reproduce, isolate, test hypotheses, verify the fix",
       "category": "development",
-      "version": "0.1.0"
     }
   ]
 }
