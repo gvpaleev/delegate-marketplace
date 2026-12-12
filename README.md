@@ -1,0 +1,53 @@
+# delegate-marketplace
+
+Маркетплейс плагинов для Claude Code, посвящённый делегированию работы субагентам.
+
+## Состав
+
+```
+delegate-marketplace/
+├── .claude-plugin/
+│   └── marketplace.json          # каталог плагинов
+├── plugins/
+│   └── delegate/
+│       ├── .claude-plugin/
+│       │   └── plugin.json       # манифест плагина
+│       ├── skills/
+│       │   └── delegate/
+│       │       └── SKILL.md      # скилл: как делить задачу и писать брифы
+│       └── commands/
+│           └── delegate.md       # /delegate:delegate <task>
+└── README.md
+```
+
+## Локальная установка
+
+```bash
+claude plugin validate ./
+claude plugin marketplace add /home/genus/projects/delegate-marketplace
+claude plugin install delegate@delegate-marketplace
+```
+
+В сессии после установки:
+
+```
+/delegate:delegate <task>
+```
+
+или просто попросить Claude воспользоваться скиллом `delegate`.
+
+## Как добавить свой плагин
+
+1. Создайте `plugins/<name>/` с `.claude-plugin/plugin.json`.
+2. Добавьте компоненты в дефолтные каталоги: `skills/`, `commands/`, `agents/`, `hooks/hooks.json`, `.mcp.json`.
+3. Добавьте запись в `.claude-plugin/marketplace.json`:
+   ```json
+   { "name": "<name>", "source": "./plugins/<name>", "description": "..." }
+   ```
+4. Проверьте: `claude plugin validate ./plugins/<name>` и `claude plugin validate ./`.
+
+## Публикация
+
+- Запушьте репозиторий на GitHub и добавьте его по shorthand `owner/repo`.
+- Для стабильных версий фиксируйте `version` в `plugin.json`; для отслеживания коммитов — не задавайте `version` вовсе.
+- Отдельные плагины можно держать в собственных репозиториях, указав в записи `source` типа `github`, `url` или `git-subdir`.

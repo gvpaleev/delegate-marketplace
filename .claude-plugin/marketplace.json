@@ -1,0 +1,17 @@
+{
+  "name": "delegate-marketplace",
+  "owner": {
+    "name": "genus"
+  },
+  "description": "Delegation-focused plugins for Claude Code",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "delegate",
+      "source": "./plugins/delegate",
+      "description": "Plan, split, and delegate work to subagents with precise briefs and verification",
+      "category": "productivity",
+      "version": "0.1.0"
+    }
+  ]
+}
